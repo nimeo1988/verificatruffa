@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "dockerfile"
+  },
+  "deploy": {
+    "numReplicas": 1,
+    "startCommand": "node src/index.js",
+    "restartPolicyMaxRetries": 5
+  },
+  "plugins": [
+    {
+      "source": "https://github.com/railwayapp/starters/raw/main/plugins/postgres.json"
+    },
+    {
+      "source": "https://github.com/railwayapp/starters/raw/main/plugins/redis.json"
+    }
+  ]
+}
